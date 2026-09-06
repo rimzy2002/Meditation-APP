@@ -130,28 +130,34 @@ const Meditation = () => {
     const progress = selectedSession ? ((selectedSession.duration * 60 - timeRemaining) / (selectedSession.duration * 60)) * 100 : 0;
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-purple-100 via-purple-50 to-pink-50 p-4 md:p-8">
+        <div className="min-h-screen relative overflow-hidden bg-[#fafafa] flex flex-col p-4 sm:p-8 perspective-1000">
+            {/* Animated Background Gradients */}
+            <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-purple-300/40 mix-blend-multiply filter blur-3xl opacity-70 animate-pulse" style={{ animationDuration: '8s' }}></div>
+            <div className="absolute top-[20%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-pink-300/40 mix-blend-multiply filter blur-3xl opacity-70 animate-pulse" style={{ animationDuration: '10s' }}></div>
+            <div className="absolute bottom-[-20%] left-[20%] w-[50vw] h-[50vw] rounded-full bg-purple-300/40 mix-blend-multiply filter blur-3xl opacity-70 animate-pulse" style={{ animationDuration: '12s' }}></div>
+
             <motion.div
                 initial="hidden"
                 animate="visible"
                 variants={containerVariants}
-                className="max-w-6xl mx-auto"
+                className="max-w-6xl w-full mx-auto relative z-10"
             >
                 <Link to="/">
                     <motion.button
-                        className="mb-6 px-6 py-3 bg-white/80 backdrop-blur-sm rounded-full shadow-lg text-purple-600 font-semibold"
+                        className="mb-8 px-6 py-2.5 bg-white/60 backdrop-blur-md rounded-full shadow-sm border border-white/80 text-purple-700 font-bold tracking-wide flex items-center gap-2 hover:bg-white/80 transition-colors"
                         whileHover={{ scale: 1.05, x: -5 }}
                         whileTap={{ scale: 0.95 }}
                     >
-                        ← Back to Home
+                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                        Back to Home
                     </motion.button>
                 </Link>
 
-                <motion.div variants={itemVariants} className="text-center mb-12">
-                    <h1 className="text-5xl md:text-6xl font-bold text-purple-600 mb-4">
+                <motion.div variants={itemVariants} className="text-center mb-16">
+                    <h1 className="text-5xl md:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-pink-600 mb-6 drop-shadow-sm pb-2">
                         Meditation
                     </h1>
-                    <p className="text-xl text-gray-700">
+                    <p className="text-xl md:text-2xl text-gray-700 font-medium">
                         Find your inner peace through guided meditation
                     </p>
                 </motion.div>
@@ -163,21 +169,21 @@ const Meditation = () => {
                             variants={itemVariants}
                             initial="hidden"
                             animate="visible"
-                            exit={{ opacity: 0, scale: 0.9 }}
+                            exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.3 } }}
                         >
-                            <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">
+                            <h2 className="text-3xl font-extrabold text-gray-800 mb-8 text-center tracking-tight">
                                 Guided Sessions
                             </h2>
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                                 {meditationSessions.map((session, index) => (
                                     <motion.div
                                         key={session.name}
-                                        className="bg-white rounded-xl shadow-lg p-6 cursor-pointer"
+                                        className="bg-white/60 backdrop-blur-xl border border-white/80 rounded-[2rem] shadow-xl p-8 cursor-pointer relative overflow-hidden group"
                                         whileHover={{
                                             y: -10,
                                             rotateY: 3,
                                             scale: 1.05,
-                                            boxShadow: "0 20px 40px rgba(0,0,0,0.1)",
+                                            boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
                                         }}
                                         whileTap={{ scale: 0.98 }}
                                         style={{ transformStyle: 'preserve-3d' }}
@@ -223,11 +229,11 @@ const Meditation = () => {
                                 ← Back to Sessions
                             </motion.button>
 
-                            <div className="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
-                                <h2 className="text-3xl font-bold text-gray-800 mb-2 text-center">
+                            <div className="bg-white/60 backdrop-blur-2xl border border-white/80 rounded-[3rem] shadow-2xl p-8 md:p-16 relative overflow-hidden">
+                                <h2 className="text-4xl font-extrabold text-gray-800 mb-2 text-center tracking-tight">
                                     {selectedSession.name}
                                 </h2>
-                                <p className="text-purple-600 font-semibold mb-8 text-center">
+                                <p className="text-purple-600 font-bold text-lg mb-12 text-center uppercase tracking-widest">
                                     {selectedSession.level}
                                 </p>
 

@@ -115,20 +115,26 @@ const Breathing = () => {
     ];
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-blue-100 via-cyan-50 to-teal-50 p-4 md:p-8">
+        <div className="min-h-screen relative overflow-hidden bg-[#fafafa] flex flex-col p-4 sm:p-8 perspective-1000">
+            {/* Animated Background Gradients */}
+            <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-blue-300/40 mix-blend-multiply filter blur-3xl opacity-70 animate-pulse" style={{ animationDuration: '8s' }}></div>
+            <div className="absolute top-[20%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-cyan-300/40 mix-blend-multiply filter blur-3xl opacity-70 animate-pulse" style={{ animationDuration: '10s' }}></div>
+            <div className="absolute bottom-[-20%] left-[20%] w-[50vw] h-[50vw] rounded-full bg-teal-300/40 mix-blend-multiply filter blur-3xl opacity-70 animate-pulse" style={{ animationDuration: '12s' }}></div>
+
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8 }}
-                className="max-w-6xl mx-auto"
+                className="max-w-6xl w-full mx-auto relative z-10"
             >
                 <Link to="/">
                     <motion.button
-                        className="mb-6 px-6 py-3 bg-white/80 backdrop-blur-sm rounded-full shadow-lg text-blue-600 font-semibold"
+                        className="mb-8 px-6 py-2.5 bg-white/60 backdrop-blur-md rounded-full shadow-sm border border-white/80 text-blue-700 font-bold tracking-wide flex items-center gap-2 hover:bg-white/80 transition-colors"
                         whileHover={{ scale: 1.05, x: -5 }}
                         whileTap={{ scale: 0.95 }}
                     >
-                        ← Back to Home
+                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                        Back to Home
                     </motion.button>
                 </Link>
 
@@ -136,12 +142,12 @@ const Breathing = () => {
                     initial={{ y: -50, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ duration: 0.6 }}
-                    className="text-center mb-12"
+                    className="text-center mb-16"
                 >
-                    <h1 className="text-5xl md:text-6xl font-bold text-blue-600 mb-4">
+                    <h1 className="text-5xl md:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-teal-600 mb-6 drop-shadow-sm pb-2">
                         Breathing Exercises
                     </h1>
-                    <p className="text-xl text-gray-700">
+                    <p className="text-xl md:text-2xl text-gray-700 font-medium">
                         Calm your mind with mindful breathing
                     </p>
                 </motion.div>
@@ -253,14 +259,14 @@ const Breathing = () => {
                         )}
                     </div>
 
-                    <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">
+                    <h2 className="text-3xl font-extrabold text-gray-800 mb-8 text-center tracking-tight">
                         Breathing Techniques
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                         {exercises.map((exercise, index) => (
                             <motion.div
                                 key={exercise.name}
-                                className="bg-white rounded-xl shadow-lg p-6 cursor-pointer"
+                                className="bg-white/60 backdrop-blur-xl border border-white/80 rounded-[2rem] shadow-xl p-8 cursor-pointer relative overflow-hidden group flex flex-col justify-between h-full"
                                 initial={{ opacity: 0, y: 30, rotateX: -15 }}
                                 animate={{ opacity: 1, y: 0, rotateX: 0 }}
                                 transition={{ delay: index * 0.1 }}
@@ -268,7 +274,7 @@ const Breathing = () => {
                                     y: -10,
                                     rotateY: 5,
                                     scale: 1.05,
-                                    boxShadow: "0 25px 50px rgba(0,0,0,0.15)",
+                                    boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
                                 }}
                                 style={{ transformStyle: 'preserve-3d' }}
                             >

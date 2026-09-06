@@ -17,20 +17,26 @@ const Journal = () => {
     ];
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-green-100 via-emerald-50 to-teal-50 p-4 md:p-8">
+        <div className="min-h-screen relative overflow-hidden bg-[#fafafa] flex flex-col p-4 sm:p-8 perspective-1000">
+            {/* Animated Background Gradients */}
+            <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-emerald-300/40 mix-blend-multiply filter blur-3xl opacity-70 animate-pulse" style={{ animationDuration: '8s' }}></div>
+            <div className="absolute top-[20%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-green-300/40 mix-blend-multiply filter blur-3xl opacity-70 animate-pulse" style={{ animationDuration: '10s' }}></div>
+            <div className="absolute bottom-[-20%] left-[20%] w-[50vw] h-[50vw] rounded-full bg-teal-300/40 mix-blend-multiply filter blur-3xl opacity-70 animate-pulse" style={{ animationDuration: '12s' }}></div>
+
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8 }}
-                className="max-w-6xl mx-auto"
+                className="max-w-6xl w-full mx-auto relative z-10"
             >
                 <Link to="/">
                     <motion.button
-                        className="mb-6 px-6 py-3 bg-white/80 backdrop-blur-sm rounded-full shadow-lg text-green-600 font-semibold"
+                        className="mb-8 px-6 py-2.5 bg-white/60 backdrop-blur-md rounded-full shadow-sm border border-white/80 text-emerald-700 font-bold tracking-wide flex items-center gap-2 hover:bg-white/80 transition-colors"
                         whileHover={{ scale: 1.05, x: -5 }}
                         whileTap={{ scale: 0.95 }}
                     >
-                        ← Back to Home
+                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                        Back to Home
                     </motion.button>
                 </Link>
 
@@ -38,12 +44,12 @@ const Journal = () => {
                     initial={{ y: -50, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ duration: 0.6 }}
-                    className="text-center mb-12"
+                    className="text-center mb-16"
                 >
-                    <h1 className="text-5xl md:text-6xl font-bold text-green-600 mb-4">
+                    <h1 className="text-5xl md:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600 mb-6 drop-shadow-sm pb-2">
                         Mindful Journal
                     </h1>
-                    <p className="text-xl text-gray-700">
+                    <p className="text-xl md:text-2xl text-gray-700 font-medium">
                         Reflect, grow, and track your mindfulness journey
                     </p>
                 </motion.div>
@@ -56,7 +62,7 @@ const Journal = () => {
                         transition={{ duration: 0.6 }}
                     >
                         <motion.button
-                            className="w-full mb-6 py-4 bg-gradient-to-r from-green-400 to-emerald-500 text-white font-bold text-lg rounded-xl shadow-lg"
+                            className="w-full mb-8 py-4 bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-extrabold text-xl rounded-2xl shadow-lg border border-white/20"
                             whileHover={{ scale: 1.02, y: -2 }}
                             whileTap={{ scale: 0.98 }}
                             onClick={() => setIsWriting(!isWriting)}
@@ -66,7 +72,7 @@ const Journal = () => {
 
                         {isWriting ? (
                             <motion.div
-                                className="bg-white rounded-xl shadow-2xl p-8"
+                                className="bg-white/60 backdrop-blur-2xl border border-white/80 rounded-[2rem] shadow-2xl p-8"
                                 initial={{ scale: 0.9, opacity: 0, rotateX: -15 }}
                                 animate={{ scale: 1, opacity: 1, rotateX: 0 }}
                                 transition={{ duration: 0.5 }}
@@ -75,26 +81,26 @@ const Journal = () => {
                                 <input
                                     type="text"
                                     placeholder="Entry title..."
-                                    className="w-full text-2xl font-bold mb-4 px-4 py-2 border-b-2 border-green-200 focus:border-green-400 outline-none"
+                                    className="w-full bg-transparent text-2xl font-bold mb-6 px-4 py-3 border-b-2 border-emerald-200 focus:border-emerald-500 outline-none text-gray-800 placeholder-gray-400 transition-colors"
                                 />
                                 <textarea
                                     placeholder="Write your thoughts..."
-                                    className="w-full h-64 p-4 border-2 border-green-100 rounded-lg focus:border-green-300 outline-none resize-none"
+                                    className="w-full bg-white/50 backdrop-blur-sm h-64 p-6 border-2 border-emerald-100 rounded-2xl focus:border-emerald-400 outline-none resize-none text-gray-800 text-lg shadow-inner placeholder-gray-400 transition-colors"
                                 />
                                 <motion.button
-                                    className="mt-4 px-8 py-3 bg-green-500 text-white font-semibold rounded-lg"
-                                    whileHover={{ scale: 1.05, backgroundColor: '#22c55e' }}
+                                    className="mt-6 px-8 py-4 bg-emerald-600 text-white font-bold rounded-xl shadow-lg"
+                                    whileHover={{ scale: 1.05, backgroundColor: '#059669' }}
                                     whileTap={{ scale: 0.95 }}
                                 >
                                     Save Entry
                                 </motion.button>
                             </motion.div>
                         ) : (
-                            <div className="space-y-4">
+                            <div className="space-y-6">
                                 {entries.map((entry, index) => (
                                     <motion.div
                                         key={entry.id}
-                                        className="bg-white rounded-xl shadow-lg p-6 cursor-pointer"
+                                        className="bg-white/60 backdrop-blur-xl border border-white/80 rounded-[2rem] shadow-xl p-8 cursor-pointer relative overflow-hidden group"
                                         initial={{ x: -30, opacity: 0, rotateY: -10 }}
                                         animate={{ x: 0, opacity: 1, rotateY: 0 }}
                                         transition={{ delay: index * 0.1 }}
@@ -102,24 +108,24 @@ const Journal = () => {
                                             x: 10,
                                             scale: 1.02,
                                             rotateY: 2,
-                                            boxShadow: "0 20px 40px rgba(0,0,0,0.1)",
+                                            boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
                                         }}
                                         style={{ transformStyle: 'preserve-3d' }}
                                     >
                                         <div className="flex items-start justify-between">
                                             <div className="flex-1">
                                                 <motion.div
-                                                    className="text-3xl mb-2"
+                                                    className="text-4xl mb-4"
                                                     whileHover={{ scale: 1.2, rotate: 360 }}
                                                     transition={{ duration: 0.5 }}
                                                 >
                                                     📝
                                                 </motion.div>
-                                                <h3 className="font-bold text-xl text-gray-800 mb-2">
+                                                <h3 className="font-extrabold text-2xl text-gray-800 mb-2 tracking-tight">
                                                     {entry.title}
                                                 </h3>
-                                                <p className="text-gray-600 mb-2">{entry.preview}</p>
-                                                <span className="text-sm text-green-600 font-semibold">
+                                                <p className="text-gray-600 mb-4 text-lg font-medium">{entry.preview}</p>
+                                                <span className="inline-block px-4 py-1.5 bg-emerald-100 text-emerald-700 font-bold rounded-full text-sm">
                                                     {entry.date}
                                                 </span>
                                             </div>
@@ -135,9 +141,9 @@ const Journal = () => {
                         animate={{ x: 0, opacity: 1 }}
                         transition={{ duration: 0.6 }}
                     >
-                        <div className="bg-white rounded-xl shadow-lg p-6 sticky top-8">
-                            <h3 className="font-bold text-xl text-gray-800 mb-4">
-                                ✨ Daily Prompts
+                        <div className="bg-white/60 backdrop-blur-2xl border border-white/80 rounded-[2rem] shadow-xl p-8 sticky top-8">
+                            <h3 className="font-extrabold text-2xl text-gray-800 mb-6 tracking-tight flex items-center gap-2">
+                                <span className="text-3xl">✨</span> Daily Prompts
                             </h3>
                             <div className="space-y-3">
                                 {prompts.map((prompt, index) => (
